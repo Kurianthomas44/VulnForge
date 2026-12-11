@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Product List</h1>
+<div class="card">
+    {% for product in products %}
+<img {% if product.image %} src="{{ product.image.url}}" class="image" {% endif %}><br>
+<div class="content">
+<label for="" id="Name"><b>Name:</b></label>
+<td>{{ product.name }}</td>
+
+<label for="" id="Quantity"><b>Stock:</b></label>
+<td>{{ product.stock }}</td>
+<label for="" id="price"><b>trailer:</b></label>
+<td> {{ product.price }}</td><br>
+<label for="" id="price"><b>Category:</b></label>
+
+<td> {{ product.category }}</td><br>
+
+<label for="" id="price"><b>description:</b></label>
+
+<td> {{ product.description }}</td><br>
+<a href="{%url 'shop:product_details>' product.slug %}">View</a>
+</div>
+
+{% empty %}
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
