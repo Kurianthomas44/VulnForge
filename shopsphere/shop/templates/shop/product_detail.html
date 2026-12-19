@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<p class="breadcrumb">
+    <a href="{% url 'product_list' %}">Shop</a>>{{product.category}}>{{product.name}}
+</p>
+
+<div class="card detail-card">
+    {% if product.image %}
+    
+<img  src="{{ product.image.url}}" class="detail-image" >
+{% endif %}
+<div class="content">
+    <span class="badge">{{ product.category }}</span>
+<h1 class="product-name">{{ product.name }}</h1>
+
+
+
+<p class="product-price">
+€{{ product.price }}</p>
+<p>{% if product.stock == 0 %}<span class="badge stock-out">Out of stock</span>
+    {% elif product.stock < 5 %}<span class="badge stock-low">Only {{ product.stock }} left</span>
+     
+{% else %}<span class="badge stock-ok">In stock</span>
+{%endif %}</p>
+
+<p class="product-description">
+{{ product.description }}</p>
+
+<a href="#" class="btn-primary">Add To Cart</a>
+<a href="{% url 'product_list' %}" class="btn-outline">Back To Shop</a>
+
+</div>
+
+
+
+</div>
+
+{% endblock %}

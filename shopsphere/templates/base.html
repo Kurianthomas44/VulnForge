@@ -7,56 +7,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{% static 'assests/web.css' %}">
    
-    <title>ShopShere</title>
+    <title>ShopSphere</title>
 </head>
 <body>
-    <div class="nav-bar">
-        <div class="logo">
-        <h3>Logo</h3>
-    <ul>
-        <li>Home</li>
-        <li><a href="{% url 'product_list'  %}">Products</a></li>
+    <nav class="nav-bar">
+        <a class="logo" href="{% url 'product_list'  %}">Shop</a><span class="logo-green">Sphere</span>
+      <div class="nav-links">
+         <a href="{% url 'product_list'  %}">Home</a>
+         <a href="{% url 'product_list'  %}">Products</a>
+         <a href="#">Login</a>
 
-
-        <li><a href="#'product_details'">#</a>
-            
-        </li>
-
-    </ul>
-</div>
-    <div class="search-btn">
-        <input type="text" placeholder="Search iteams">
-        <button class="button"><a href="">search</a></button>
-    </div>
-</div>
-<div class="main-part">
-    <h5 class="head"><b></b></h5>
-    <p>Hi {{ user.username }}</p>
-    <p>Welcome to our ShopShere.We provide you with bunch of verity products</p>
-   
-</div>
-<div class="content-part">
-    <label id="first">Superior Collaboration</label><label id="snd">Visualize Quality</label>
-    <p>proactively envisioned multimedia expertise and cross-media growth strategies.Seemingly visualize quality intellectual
-    capital without superior collaboration and idea-sharing </p>
-</div>
-<div  id="frame">
-  <div class="frame1">
+        </div>
     
+    
+        <form class="search-btn" action="{% url 'product_list'  %}#results" method="get">
+          <input type="text" placeholder="Search Products" name="q" value="{{request.GET.q}}">
+          <button class="button" type="submit">Search</button>
+        </form>
+
+    
+    </nav>
 
 
-  </div>
-   <h2 id="caption">Efficently Unleash</h2>
- 
-
-  <div class="frame2">
-
-  </div>
-  <h2 id="caption1">Completly Synergize</h2>
-  <div class="frame3">
-
-  </div>
-  <h2 id="caption2">Dynamically procastinate</h2>
-</div>
+{% block content %}{% endblock %}
 </body>
 </html>

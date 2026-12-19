@@ -1,30 +1,31 @@
 {% extends 'base.html' %}
 
 {% block content %}
+
+<div class="main-part">
+    <h5 class="head"><b></b></h5>
+    <p>Hi {{ user.username }}</p>
+    <p>Welcome to our ShopShere.We provide you with bunch of verity products</p>
+   
+</div>
 <h1>Product List</h1>
-<div class="card">
+<div id="results" class="product-grid">
     {% for product in products %}
-<img {% if product.image %} src="{{ product.image.url}}" class="image" {% endif %}><br>
+    <div class="grid-card">
+        {% if product.image %} 
+           <img src="{{ product.image.url}}" class="grid-image" >
+        {% endif %}
 <div class="content">
-<label for="" id="Name"><b>Name:</b></label>
-<td>{{ product.name }}</td>
+<p class="grid-name">Name: {{ product.name }}</p>
+<p class="grid-price">Price: {{ product.price }}</p>
 
-<label for="" id="Quantity"><b>Stock:</b></label>
-<td>{{ product.stock }}</td>
-<label for="" id="price"><b>trailer:</b></label>
-<td> {{ product.price }}</td><br>
-<label for="" id="price"><b>Category:</b></label>
+<a href="{% url 'product_details' product.slug %}" class="grid-button">View</a>
 
-<td> {{ product.category }}</td><br>
-
-<label for="" id="price"><b>description:</b></label>
-
-<td> {{ product.description }}</td><br>
-<a href="{%url 'shop:product_details>' product.slug %}">View</a>
+</div>
 </div>
 
 {% empty %}
-
+    "No Products found"
     {% endfor %}
 
 </div>

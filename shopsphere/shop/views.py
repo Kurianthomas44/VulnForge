@@ -4,6 +4,13 @@ from .models import Product
 
 # Create your views here.
 def product_details(request,slug):
-    return
+     product = get_object_or_404(Product, slug=slug)
+     return render(request,'shop/product_detail.html',{'product':product})
+
 def product_list(request):
-    return render(request,'shop/product_list.html',{'products':Product.objects.filter(availability=True)})
+
+    products = Product.objects.filter(availability=True)
+    
+    query=request.GET.get('q')
+    if query: products= products.filter(name__icontains=query)
+    return render(request,'shop/product_list.html',{'products':products,'query':query})
