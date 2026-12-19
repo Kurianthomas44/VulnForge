@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'assests/web.css' %}">
+   
+    <title>ShopSphere</title>
+</head>
+<body>
+    <nav class="nav-bar">
+        <a class="logo" href="{% url 'product_list'  %}">Shop</a><span class="logo-green">Sphere</span>
+      <div class="nav-links">
+         <a href="{% url 'product_list'  %}">Home</a>
+         <a href="{% url 'product_list'  %}">Products</a>
+         <a href="#">Login</a>
+
+        </div>
+    
+    
+        <form class="search-btn" action="{% url 'product_list'  %}#results" method="get">
+          <input type="text" placeholder="Search Products" name="q" value="{{request.GET.q}}">
+          <button class="button" type="submit">Search</button>
+        </form>
+
+    
+    </nav>
+
+
+{% block content %}{% endblock %}
+</body>
+</html>
