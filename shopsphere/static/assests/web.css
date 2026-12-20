@@ -369,3 +369,7 @@ font-size: 24px;}
     color:#777;
     font-size: 13px;
 }
+.order-box{
+    border-bottom: 1px solid #e5e5e5;
+    padding: 12px 0;
+}

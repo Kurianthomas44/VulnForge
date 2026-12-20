@@ -4,6 +4,8 @@ from shop.models import Product
 from .cart import  Cart
 from .models import OrderItem
 from .forms import OrderCreateForm
+from django.contrib.auth.decorators import login_required
+
 
 # Create your views here.
 
@@ -37,7 +39,10 @@ def order_create(request):
     if request.method== 'POST':
         form= OrderCreateForm(request.POST)
         if form.is_valid():
-            order=form.save()
+            order=form.save(commit=False)
+            if request.user.is_authenticated:
+                order.user=request.user
+            order.save()
             for item in cart:
                 OrderItem.objects.create(
                     order=order,
@@ -52,4 +57,10 @@ def order_create(request):
 
     return render(request,'orders/order_create.html',{'cart':cart,'form':form})
 
+
+
+@login_required
+def my_orders(request):
+    orders=request.user.orders.all()
+    return render(request,'orders/my_orders.html',{'orders':orders})
 

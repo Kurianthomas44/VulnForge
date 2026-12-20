@@ -22,6 +22,7 @@
 
          {% if user.is_authenticated %}
             <span> {{ user.username }}</span>
+             <a href="{% url 'my_orders' %}">My orders</a>
             <form action="{% url 'logout' %}" method="post" style="display:inline;">
                 {% csrf_token %}
                 <button type="submit" class="nav-logout">Logout</button>
