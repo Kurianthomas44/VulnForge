@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="main-part">
+    <h5 class="head"><b></b></h5>
+    <p>Hi {{ user.username }}</p>
+    <p>Welcome to our ShopShere.We provide you with bunch of verity products</p>
+   
+</div>
+<h1>Product List</h1>
+<div id="results" class="product-grid">
+    {% for product in products %}
+    <div class="grid-card">
+        {% if product.image %} 
+           <img src="{{ product.image.url}}" class="grid-image" >
+        {% endif %}
+<div class="content">
+<p class="grid-name">Name: {{ product.name }}</p>
+<p class="grid-price">Price: {{ product.price }}</p>
+
+<a href="{% url 'product_details' product.slug %}" class="grid-button">View</a>
+
+</div>
+</div>
+
+{% empty %}
+    "No Products found"
+    {% endfor %}
+
+</div>
+
+{% endblock %}
