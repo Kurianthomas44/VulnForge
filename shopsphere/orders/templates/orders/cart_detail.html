@@ -41,6 +41,9 @@
 
 
     <a href="{% url 'product_list' %}" class="btn-outline">Continue shopping</a>
+    <a href="{% url 'order_create' %}" class="btn-primary">Checkout</a>
+
+
     {% else %}
     <p>Your cart is empty </p>
     <a href="{% url 'product_list' %}" class="btn-primary">Go to shop</a>
