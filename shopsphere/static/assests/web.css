@@ -335,3 +335,37 @@ font-size: 24px;}
     color:#3B6d11;
 
 }
+.cart-page{
+    max-width: 480px;
+    margin: 30px auto;
+    background: white;
+    padding: 24px 30px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+}
+
+.cart-page li{
+    float: none;
+    display:list-item;
+    list-style-type: disc;
+    color:#666;
+    font-size: 13px;
+    padding: 2px 0;
+}
+
+
+.cart-page input[type="text"],
+.cart-page input[type="password"]{
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding : 8px 12px;
+
+}
+
+.helptext{
+    display: block;
+    color:#777;
+    font-size: 13px;
+}
