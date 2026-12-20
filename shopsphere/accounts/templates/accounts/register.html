@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="cart-page">
+    <h1>Create an account</h1>
+
+    <form action="" method="post">
+        {% csrf_token %}
+        {{ form.as_p}}
+        <button type="submit" class="btn-primary">Register</button>
+    </form>
+    <p>No account yet? <a href="{% url 'login' %}">Login here</a></p>
+</div>
+{% endblock %}
