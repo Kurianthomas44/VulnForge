@@ -28,7 +28,11 @@
 <p class="product-description">
 {{ product.description }}</p>
 
-<a href="#" class="btn-primary">Add To Cart</a>
+<form action="{% url 'cart_add' product.id %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <input type="number" name="quantity" value="1" min="1" style="width: 60px;">
+    <button type="submit" class="btn-primary">Add To Cart</button>
+</form>
 <a href="{% url 'product_list' %}" class="btn-outline">Back To Shop</a>
 
 </div>
