@@ -15,7 +15,11 @@
       <div class="nav-links">
          <a href="{% url 'product_list'  %}">Home</a>
          <a href="{% url 'product_list'  %}">Products</a>
+       
+
          <a href="#">Login</a>
+           <a href="{% url 'cart_detail'  %}">Cart ({{cart|length}})</a>
+
 
         </div>
     
