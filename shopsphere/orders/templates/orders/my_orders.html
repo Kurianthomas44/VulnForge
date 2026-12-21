@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="cart-page">
+    <h1>My orders</h1>
+
+    {% for order in orders %}
+    <div class="order-box">
+        <p><strong>Order #{{order.id}}</strong> - {{ order.created|date:"d M Y, H:i"}}
+
+            {% if order.paid %} <span class="badge stock-ok">Paid</span>{% else %} <span class="badge stock-low">Not paid</span>{% endif %}
+        </p>
+        <ul>
+            {% for item in order.item.all %}
+            <li>{{item.quantity}} *{{item.product.name}} - € {{item.get_cost}}</li>
+            {% endfor %}
+        </ul>
+        <p><strong>Total: €{{order.get_total_cost}}</strong></p>
+    </div>
+    {% empty %}
+    <p> you haven't placed any order yet</p>
+    <a href="{%url 'product_list' %}" class="btn-primary">Go to shop</a>
+    {% endfor %}
+
+</div>
+{% endblock %}
