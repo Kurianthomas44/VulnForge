@@ -368,3 +368,41 @@ font-size: 24px;}
     color:#777;
     font-size: 13px;
 }
+
+.reviews {
+    max-width: 1000px;
+    margin: 30px auto;
+    background: white;
+    padding: 24px 30px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+}
+
+.review {
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.review-head { margin: 0 0 4px; }
+.stars { color: #e3a008; margin-left: 8px; }
+.review-date { color: #888; font-size: 13px; margin-left: 8px; }
+
+.review-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.grid-rating{
+    margin: 0 0 12px;
+    font-size:15px;
+}
+.grid-rating .stars{
+    margin-left: 0;
+}
+.review-count{
+    color: #888;
+    font-size: 13px;
+}

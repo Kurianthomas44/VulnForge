@@ -41,4 +41,32 @@
 
 </div>
 
+
+<div class="reviews">
+    <h2>Reviews ({{ reviews|length }})</h2>
+
+    {% for review in reviews %}
+    <div class="review">
+        <p class="review-head">
+            <strong>{{ review.user.username }}</strong>
+            <span class="stars">{% for i in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}{% endfor %}</span>
+            <span class="review-date">{{ review.created|date:"d M Y" }}</span>
+        </p>
+        <p>{{ review.comment }}</p>
+    </div>
+    {% empty %}
+    <p>No reviews yet. Be the first!</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+    <form method="post" class="review-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-primary">Post review</button>
+    </form>
+    {% else %}
+    <p><a href="{% url 'login' %}">Log in</a> to write a review.</p>
+    {% endif %}
+</div>
+
 {% endblock %}

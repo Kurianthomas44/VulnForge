@@ -5,29 +5,34 @@
 <div class="main-part">
     <h5 class="head"><b></b></h5>
     <p>Hi {{ user.username }}</p>
-    <p>Welcome to our ShopShere.We provide you with bunch of verity products</p>
-   
+    <p>Welcome to our ShopSphere. We provide you with a variety of products</p>
 </div>
+
 <h1>Product List</h1>
+
 <div id="results" class="product-grid">
     {% for product in products %}
     <div class="grid-card">
-        {% if product.image %} 
-           <img src="{{ product.image.url}}" class="grid-image" >
+        {% if product.image %}
+            <img src="{{ product.image.url }}" class="grid-image">
         {% endif %}
-<div class="content">
-<p class="grid-name">Name: {{ product.name }}</p>
-<p class="grid-price">Price: {{ product.price }}</p>
-
-<a href="{% url 'product_details' product.slug %}" class="grid-button">View</a>
-
-</div>
-</div>
-
-{% empty %}
-    "No Products found"
+        <div class="content">
+            <p class="grid-name">Name: {{ product.name }}</p>
+            <p class="grid-price">Price: {{ product.price }}</p>
+            <p class="grid-rating">
+                {% if product.review_count %}
+                    <span class="stars">{% for i in "12345" %}{% if forloop.counter <= product.avg_rating|floatformat:0|add:0 %}★{% else %}☆{% endif %}{% endfor %}</span>
+                    <span class="review-count">({{ product.review_count }})</span>
+                {% else %}
+                    <span class="review-count">No reviews yet</span>
+                {% endif %}
+            </p>
+            <a href="{% url 'product_details' product.slug %}" class="grid-button">View</a>
+        </div>
+    </div>
+    {% empty %}
+        <p>No products found.</p>
     {% endfor %}
-
 </div>
 
 {% endblock %}

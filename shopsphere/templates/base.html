@@ -17,7 +17,6 @@
          <a href="{% url 'product_list'  %}">Products</a>
        
 
-         <a href="#">Login</a>
            <a href="{% url 'cart_detail'  %}">Cart ({{cart|length}})</a>
 
          {% if user.is_authenticated %}
